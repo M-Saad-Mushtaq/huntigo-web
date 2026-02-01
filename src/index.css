@@ -1,0 +1,1266 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
+@font-face {
+  font-family: "Brockmann";
+  src: url("/brockmann-medium-webfont.ttf") format("truetype"),
+    url("/brockmann-medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+@layer components {
+  .text-mask-image {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .pulse-chip {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-pulse-100 text-pulse-600 border border-pulse-200;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-600 mt-4 max-w-3xl;
+  }
+
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-sm border border-white/20 rounded-2xl shadow-elegant transition-all duration-300 hover:shadow-elegant-hover;
+  }
+
+  .feature-card {
+    @apply p-6 rounded-2xl transition-all duration-500 hover:translate-y-[-5px];
+  }
+
+  .button-primary {
+    @apply bg-pulse-500 hover:bg-pulse-600 text-white font-medium py-3 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .button-secondary {
+    @apply bg-transparent border border-gray-300 hover:border-pulse-500 text-gray-800 hover:text-pulse-500 font-medium py-3 px-6 rounded-full transition-all duration-300;
+  }
+
+  .nav-link {
+    @apply relative text-gray-800 hover:text-pulse-500 py-2 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-pulse-500 after:transition-all hover:after:w-full;
+  }
+}
+
+.image-scale-in {
+  animation: scaleIn 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fadeIn {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.hover-lift {
+  transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+/* Parallax effect */
+.parallax {
+  transform: translateY(var(--parallax-y, 0));
+  transition: transform 0.1s ease-out;
+}
+
+/* Mesh Gradient Classes - Based on orange-and-blue-meshgradients.tsx */
+/* Clean gradients without blur for sharp icons and clear visibility */
+
+.mesh-blue-dominant {
+  background: radial-gradient(circle at 30% 80%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, #3b82f6 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.mesh-orange-blue-hero {
+  background: radial-gradient(circle at 15% 25%, #ea580c 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 45% 85%, #1e40af 0%, transparent 55%),
+    radial-gradient(circle at 75% 75%, #2563eb 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.mesh-orange-dominant {
+  background: radial-gradient(circle at 75% 75%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 15% 15%, #312e81 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.mesh-icon-orange {
+  background: radial-gradient(circle at 75% 75%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, #1e40af 0%, transparent 60%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.mesh-icon-blue {
+  background: radial-gradient(circle at 30% 80%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, #3b82f6 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.mesh-icon-mixed {
+  background: radial-gradient(circle at 40% 60%, #2563eb 0%, transparent 55%),
+    radial-gradient(circle at 70% 30%, #ea580c 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, #1e40af 0%, transparent 45%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.mesh-warm-sunset {
+  background: radial-gradient(circle at 20% 20%, #1e40af 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, #2563eb 0%, transparent 45%),
+    radial-gradient(circle at 40% 80%, #ea580c 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.mesh-cool-dawn {
+  background: radial-gradient(circle at 50% 50%, #2563eb 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, #ea580c 0%, transparent 45%),
+    radial-gradient(circle at 90% 90%, #1e40af 0%, transparent 55%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.mesh-subtle-orange {
+  background: radial-gradient(circle at 75% 75%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, #1e40af 0%, transparent 60%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.mesh-subtle-blue {
+  background: radial-gradient(circle at 30% 80%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, #3b82f6 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+/* ===== HUNTIGO MESH GRADIENT SYSTEM ===== */
+
+/* Adventure Color Scheme (Orange/Blue) - High Energy, Gaming, AR */
+.mesh-adventure-deep-blue {
+  position: relative;
+}
+
+.mesh-adventure-deep-blue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 80%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, #3b82f6 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-balanced {
+  position: relative;
+}
+
+.mesh-adventure-balanced::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 25%, #ea580c 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 45% 85%, #1e40af 0%, transparent 55%),
+    radial-gradient(circle at 75% 75%, #2563eb 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-orange-dominant {
+  position: relative;
+}
+
+.mesh-adventure-orange-dominant::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 75% 75%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 15% 15%, #312e81 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-smooth {
+  position: relative;
+}
+
+.mesh-adventure-smooth::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 40% 60%, #2563eb 0%, transparent 55%),
+    radial-gradient(circle at 70% 30%, #ea580c 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, #1e40af 0%, transparent 45%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-high-contrast {
+  position: relative;
+}
+
+.mesh-adventure-high-contrast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, #1e40af 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, #2563eb 0%, transparent 45%),
+    radial-gradient(circle at 40% 80%, #ea580c 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-deep-ocean {
+  position: relative;
+}
+
+.mesh-adventure-deep-ocean::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, #1e3a8a 0%, transparent 65%),
+    radial-gradient(circle at 20% 70%, #1e40af 0%, transparent 50%),
+    radial-gradient(circle at 90% 20%, #2563eb 0%, transparent 45%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-sunset {
+  position: relative;
+}
+
+.mesh-adventure-sunset::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 80%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 90% 70%, #ea580c 0%, transparent 45%),
+    radial-gradient(circle at 30% 30%, #fb923c 0%, transparent 40%),
+    linear-gradient(135deg, #7c2d12 0%, #431407 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-electric {
+  position: relative;
+}
+
+.mesh-adventure-electric::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 75%, #3b82f6 0%, transparent 50%),
+    radial-gradient(circle at 75% 25%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #2563eb 0%, transparent 35%),
+    linear-gradient(135deg, #1e1b4b 0%, #92400e 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-midnight-fire {
+  position: relative;
+}
+
+.mesh-adventure-midnight-fire::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 80%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 30% 20%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 90% 40%, #f97316 0%, transparent 45%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+  filter: blur(2px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-ocean-sunrise {
+  position: relative;
+}
+
+.mesh-adventure-ocean-sunrise::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 10% 90%, #2563eb 0%, transparent 60%),
+    radial-gradient(circle at 90% 10%, #fb923c 0%, transparent 50%),
+    radial-gradient(circle at 60% 80%, #1e40af 0%, transparent 45%),
+    linear-gradient(135deg, #1e3a8a 0%, #ea580c 100%);
+  filter: blur(2px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-adventure-treasure-glow {
+  position: relative;
+}
+
+.mesh-adventure-treasure-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 65% 35%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 35% 65%, #2563eb 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, #fb923c 0%, transparent 40%),
+    radial-gradient(circle at 20% 20%, #3b82f6 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #ea580c 0%, transparent 30%),
+    linear-gradient(135deg, #1e1b4b 0%, #92400e 100%);
+  filter: blur(2px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* Professional Color Scheme (Grey/Purple) - Corporate, AI, SaaS */
+.mesh-professional-deep-space {
+  position: relative;
+}
+
+.mesh-professional-deep-space::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 25%, #312e81 0%, transparent 60%),
+    radial-gradient(circle at 75% 75%, #1e40af 0%, transparent 55%),
+    radial-gradient(circle at 50% 80%, #4338ca 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #6366f1 100%);
+  filter: blur(1.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-neural {
+  position: relative;
+}
+
+.mesh-professional-neural::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 15%, #c2410c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #4338ca 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, #7c2d12 0%, transparent 45%),
+    radial-gradient(circle at 40% 70%, #312e81 0%, transparent 55%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 50%, #4338ca 100%);
+  filter: blur(1.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-steel {
+  position: relative;
+}
+
+.mesh-professional-steel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 40% 60%, #6b7280 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, #4338ca 0%, transparent 55%),
+    radial-gradient(circle at 20% 80%, #374151 0%, transparent 45%),
+    linear-gradient(135deg, #1f2937 0%, #4b5563 50%, #312e81 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-quantum {
+  position: relative;
+}
+
+.mesh-professional-quantum::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, #312e81 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, #4b5563 0%, transparent 50%),
+    radial-gradient(circle at 80% 60%, #1e1b4b 0%, transparent 55%),
+    linear-gradient(135deg, #0f172a 0%, #374151 50%, #312e81 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-executive {
+  position: relative;
+}
+
+.mesh-professional-executive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, #78716c 0%, transparent 60%),
+    radial-gradient(circle at 30% 70%, #92400e 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #6b7280 0%, transparent 45%),
+    linear-gradient(135deg, #1c1917 0%, #44403c 50%, #78716c 100%);
+  filter: blur(1.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-arctic {
+  position: relative;
+}
+
+.mesh-professional-arctic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 70% 70%, #6b7280 0%, transparent 50%),
+    radial-gradient(circle at 90% 40%, #2563eb 0%, transparent 45%),
+    linear-gradient(135deg, #1f2937 0%, #374151 50%, #1e40af 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-corporate {
+  position: relative;
+}
+
+.mesh-professional-corporate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 60%, #6b7280 0%, transparent 65%),
+    radial-gradient(ellipse at 70% 30%, #4338ca 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 20%, #374151 0%, transparent 50%),
+    linear-gradient(135deg, #111827 0%, #4b5563 50%, #312e81 100%);
+  filter: blur(2px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-professional-singularity {
+  position: relative;
+}
+
+.mesh-professional-singularity::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 40%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 40% 60%, #7c3aed 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, #fb923c 0%, transparent 40%),
+    radial-gradient(circle at 20% 80%, #4338ca 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #6b7280 0%, transparent 35%),
+    radial-gradient(circle at 90% 90%, #ea580c 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 50%, #312e81 100%);
+  filter: blur(1.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* Black Gradient Collection (IDs 41-50) */
+.mesh-black-matte {
+  position: relative;
+}
+
+.mesh-black-matte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, #1f2937 0%, transparent 70%),
+    radial-gradient(circle at 70% 70%, #111827 0%, transparent 60%),
+    linear-gradient(135deg, #000000 0%, #1f2937 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-glossy {
+  position: relative;
+}
+
+.mesh-black-glossy::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 40% 20%, #4b5563 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, #374151 0%, transparent 60%),
+    radial-gradient(circle at 60% 60%, #6b7280 0%, transparent 40%),
+    linear-gradient(135deg, #000000 0%, #111827 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-carbon {
+  position: relative;
+}
+
+.mesh-black-carbon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, #374151 0%, transparent 30%),
+    radial-gradient(circle at 80% 20%, #1f2937 0%, transparent 30%),
+    radial-gradient(circle at 20% 80%, #1f2937 0%, transparent 30%),
+    radial-gradient(circle at 80% 80%, #374151 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, #111827 0%, transparent 40%),
+    linear-gradient(45deg, #000000 0%, #1f2937 50%, #000000 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-metallic {
+  position: relative;
+}
+
+.mesh-black-metallic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      90deg,
+      #374151 0%,
+      #1f2937 10%,
+      #4b5563 20%,
+      #111827 30%,
+      #374151 40%,
+      #1f2937 50%,
+      #4b5563 60%,
+      #111827 70%,
+      #374151 80%,
+      #1f2937 90%,
+      #4b5563 100%
+    ),
+    linear-gradient(135deg, #000000 0%, #1f2937 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-shadow {
+  position: relative;
+}
+
+.mesh-black-shadow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, #4b5563 0%, transparent 70%),
+    radial-gradient(ellipse at 0% 50%, #374151 0%, transparent 70%),
+    radial-gradient(ellipse at 100% 50%, #374151 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 100%, #4b5563 0%, transparent 70%),
+    linear-gradient(135deg, #111827 0%, #000000 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-space {
+  position: relative;
+}
+
+.mesh-black-space::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 25%, #d1d5db 0%, transparent 2%),
+    radial-gradient(circle at 85% 15%, #e5e7eb 0%, transparent 1.5%),
+    radial-gradient(circle at 25% 85%, #f3f4f6 0%, transparent 1%),
+    radial-gradient(circle at 75% 75%, #d1d5db 0%, transparent 2%),
+    radial-gradient(circle at 90% 60%, #e5e7eb 0%, transparent 1.2%),
+    radial-gradient(circle at 10% 70%, #f9fafb 0%, transparent 0.8%),
+    linear-gradient(135deg, #000000 0%, #111827 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-charcoal {
+  position: relative;
+}
+
+.mesh-black-charcoal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 70%, #374151 0%, transparent 60%),
+    radial-gradient(circle at 70% 30%, #4b5563 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #1f2937 0%, transparent 70%),
+    linear-gradient(135deg, #1f2937 0%, #000000 50%, #111827 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-silk {
+  position: relative;
+}
+
+.mesh-black-silk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 40%, #6b7280 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 60%, #9ca3af 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 80%, #4b5563 0%, transparent 70%),
+    radial-gradient(ellipse at 60% 20%, #6b7280 0%, transparent 55%),
+    linear-gradient(45deg, #000000 0%, #1f2937 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-obsidian {
+  position: relative;
+}
+
+.mesh-black-obsidian::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 25%, #f3f4f6 0%, transparent 15%),
+    radial-gradient(circle at 75% 35%, #e5e7eb 0%, transparent 20%),
+    radial-gradient(circle at 45% 75%, #d1d5db 0%, transparent 18%),
+    radial-gradient(circle at 80% 80%, #f9fafb 0%, transparent 12%),
+    radial-gradient(circle at 60% 40%, #374151 0%, transparent 50%),
+    linear-gradient(135deg, #000000 0%, #111827 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.mesh-black-velvet {
+  position: relative;
+}
+
+.mesh-black-velvet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 40% 60%, #1f2937 0%, transparent 80%),
+    radial-gradient(circle at 70% 30%, #374151 0%, transparent 70%),
+    radial-gradient(circle at 20% 80%, #111827 0%, transparent 75%),
+    radial-gradient(circle at 90% 20%, #1f2937 0%, transparent 65%),
+    radial-gradient(circle at 50% 50%, #4b5563 0%, transparent 90%),
+    linear-gradient(135deg, #000000 0%, #1f2937 50%, #000000 100%);
+  filter: blur(0.5px);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* Utility Classes for Quick Access */
+
+/* Hero Section Backgrounds */
+.mesh-hero-adventure {
+  @apply mesh-adventure-treasure-glow;
+}
+.mesh-hero-professional {
+  @apply mesh-professional-deep-space;
+}
+.mesh-hero-black {
+  @apply mesh-black-space;
+}
+
+/* Icon Backgrounds */
+.mesh-icon-adventure-1 {
+  @apply mesh-adventure-deep-blue;
+}
+.mesh-icon-adventure-2 {
+  @apply mesh-adventure-smooth;
+}
+.mesh-icon-adventure-3 {
+  @apply mesh-adventure-sunset;
+}
+.mesh-icon-adventure-4 {
+  @apply mesh-adventure-deep-ocean;
+}
+.mesh-icon-adventure-5 {
+  @apply mesh-adventure-electric;
+}
+.mesh-icon-adventure-6 {
+  @apply mesh-adventure-high-contrast;
+}
+
+.mesh-icon-professional-1 {
+  @apply mesh-professional-quantum;
+}
+.mesh-icon-professional-2 {
+  @apply mesh-professional-arctic;
+}
+.mesh-icon-professional-3 {
+  @apply mesh-professional-steel;
+}
+.mesh-icon-professional-4 {
+  @apply mesh-professional-neural;
+}
+.mesh-icon-professional-5 {
+  @apply mesh-professional-corporate;
+}
+.mesh-icon-professional-6 {
+  @apply mesh-professional-executive;
+}
+
+.mesh-icon-black-1 {
+  @apply mesh-black-matte;
+}
+.mesh-icon-black-2 {
+  @apply mesh-black-glossy;
+}
+.mesh-icon-black-3 {
+  @apply mesh-black-carbon;
+}
+.mesh-icon-black-4 {
+  @apply mesh-black-metallic;
+}
+.mesh-icon-black-5 {
+  @apply mesh-black-shadow;
+}
+.mesh-icon-black-6 {
+  @apply mesh-black-space;
+}
+
+/* Subtle Section Backgrounds */
+.mesh-subtle-adventure {
+  @apply mesh-adventure-midnight-fire;
+}
+.mesh-subtle-professional {
+  @apply mesh-professional-quantum;
+}
+.mesh-subtle-black {
+  @apply mesh-black-matte;
+}
+
+/* Accent/Feature Backgrounds */
+.mesh-accent-adventure {
+  @apply mesh-adventure-high-contrast;
+}
+.mesh-accent-professional {
+  @apply mesh-professional-singularity;
+}
+.mesh-accent-black {
+  @apply mesh-black-obsidian;
+}
+
+/* Corporate/Luxury Backgrounds */
+.mesh-corporate {
+  @apply mesh-professional-steel;
+}
+.mesh-luxury {
+  @apply mesh-professional-executive;
+}
+.mesh-texture {
+  @apply mesh-black-carbon;
+}
+.mesh-premium {
+  @apply mesh-black-silk;
+}
+
+/* Legacy Support - Backward Compatibility */
+.mesh-icon-blue {
+  @apply mesh-adventure-deep-blue;
+}
+.mesh-icon-orange {
+  @apply mesh-adventure-orange-dominant;
+}
+.mesh-icon-mixed {
+  @apply mesh-adventure-balanced;
+}
+.mesh-warm-sunset {
+  @apply mesh-adventure-high-contrast;
+}
+.mesh-cool-dawn {
+  @apply mesh-adventure-ocean-sunrise;
+}
+.mesh-subtle-orange {
+  @apply mesh-adventure-midnight-fire;
+}
+.mesh-subtle-blue {
+  @apply mesh-adventure-deep-ocean;
+}
+
+/* Background Utility Classes - Direct Background Styles (No Blur) */
+/* Adventure Scheme Backgrounds */
+.bg-mesh-adventure-deep-blue {
+  background: radial-gradient(circle at 30% 80%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 80% 30%, #2563eb 0%, transparent 50%),
+    radial-gradient(circle at 60% 60%, #3b82f6 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.bg-mesh-adventure-balanced {
+  background: radial-gradient(circle at 15% 25%, #ea580c 0%, transparent 50%),
+    radial-gradient(circle at 85% 15%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 45% 85%, #1e40af 0%, transparent 55%),
+    radial-gradient(circle at 75% 75%, #2563eb 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.bg-mesh-adventure-orange-dominant {
+  background: radial-gradient(circle at 75% 75%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 15% 15%, #312e81 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.bg-mesh-adventure-smooth {
+  background: radial-gradient(circle at 40% 60%, #2563eb 0%, transparent 55%),
+    radial-gradient(circle at 70% 30%, #ea580c 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, #1e40af 0%, transparent 45%),
+    linear-gradient(135deg, #1e1b4b 0%, #1e3a8a 100%);
+}
+
+.bg-mesh-adventure-high-contrast {
+  background: radial-gradient(circle at 20% 20%, #1e40af 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, #2563eb 0%, transparent 45%),
+    radial-gradient(circle at 40% 80%, #ea580c 0%, transparent 40%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.bg-mesh-adventure-deep-ocean {
+  background: radial-gradient(circle at 60% 40%, #1e3a8a 0%, transparent 65%),
+    radial-gradient(circle at 20% 70%, #1e40af 0%, transparent 50%),
+    radial-gradient(circle at 90% 20%, #2563eb 0%, transparent 45%),
+    linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+}
+
+.bg-mesh-adventure-sunset {
+  background: radial-gradient(circle at 80% 80%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 90% 70%, #ea580c 0%, transparent 45%),
+    radial-gradient(circle at 30% 30%, #fb923c 0%, transparent 40%),
+    linear-gradient(135deg, #7c2d12 0%, #431407 100%);
+}
+
+.bg-mesh-adventure-electric {
+  background: radial-gradient(circle at 25% 75%, #3b82f6 0%, transparent 50%),
+    radial-gradient(circle at 75% 25%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #2563eb 0%, transparent 35%),
+    linear-gradient(135deg, #1e1b4b 0%, #92400e 100%);
+}
+
+.bg-mesh-adventure-midnight-fire {
+  background: radial-gradient(circle at 70% 80%, #ea580c 0%, transparent 55%),
+    radial-gradient(circle at 30% 20%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 90% 40%, #f97316 0%, transparent 45%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 100%);
+}
+
+.bg-mesh-adventure-ocean-sunrise {
+  background: radial-gradient(circle at 10% 90%, #2563eb 0%, transparent 60%),
+    radial-gradient(circle at 90% 10%, #fb923c 0%, transparent 50%),
+    radial-gradient(circle at 60% 80%, #1e40af 0%, transparent 45%),
+    linear-gradient(135deg, #1e3a8a 0%, #ea580c 100%);
+}
+
+.bg-mesh-adventure-treasure-glow {
+  background: radial-gradient(circle at 65% 35%, #f97316 0%, transparent 50%),
+    radial-gradient(circle at 35% 65%, #2563eb 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, #fb923c 0%, transparent 40%),
+    radial-gradient(circle at 20% 20%, #3b82f6 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #ea580c 0%, transparent 30%),
+    linear-gradient(135deg, #1e1b4b 0%, #92400e 100%);
+}
+
+/* Professional Scheme Backgrounds */
+.bg-mesh-professional-deep-space {
+  background: radial-gradient(circle at 25% 25%, #312e81 0%, transparent 60%),
+    radial-gradient(circle at 75% 75%, #1e40af 0%, transparent 55%),
+    radial-gradient(circle at 50% 80%, #4338ca 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #6366f1 100%);
+}
+
+.bg-mesh-professional-neural {
+  background: radial-gradient(circle at 15% 15%, #c2410c 0%, transparent 55%),
+    radial-gradient(circle at 85% 85%, #4338ca 0%, transparent 50%),
+    radial-gradient(circle at 60% 40%, #7c2d12 0%, transparent 45%),
+    radial-gradient(circle at 40% 70%, #312e81 0%, transparent 55%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 50%, #4338ca 100%);
+}
+
+.bg-mesh-professional-steel {
+  background: radial-gradient(circle at 40% 60%, #6b7280 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, #4338ca 0%, transparent 55%),
+    radial-gradient(circle at 20% 80%, #374151 0%, transparent 45%),
+    linear-gradient(135deg, #1f2937 0%, #4b5563 50%, #312e81 100%);
+}
+
+.bg-mesh-professional-quantum {
+  background: radial-gradient(circle at 50% 20%, #312e81 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, #4b5563 0%, transparent 50%),
+    radial-gradient(circle at 80% 60%, #1e1b4b 0%, transparent 55%),
+    linear-gradient(135deg, #0f172a 0%, #374151 50%, #312e81 100%);
+}
+
+.bg-mesh-professional-executive {
+  background: radial-gradient(circle at 60% 40%, #78716c 0%, transparent 60%),
+    radial-gradient(circle at 30% 70%, #92400e 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, #6b7280 0%, transparent 45%),
+    linear-gradient(135deg, #1c1917 0%, #44403c 50%, #78716c 100%);
+}
+
+.bg-mesh-professional-arctic {
+  background: radial-gradient(circle at 30% 30%, #1e40af 0%, transparent 60%),
+    radial-gradient(circle at 70% 70%, #6b7280 0%, transparent 50%),
+    radial-gradient(circle at 90% 40%, #2563eb 0%, transparent 45%),
+    linear-gradient(135deg, #1f2937 0%, #374151 50%, #1e40af 100%);
+}
+
+.bg-mesh-professional-corporate {
+  background: radial-gradient(ellipse at 40% 60%, #6b7280 0%, transparent 65%),
+    radial-gradient(ellipse at 70% 30%, #4338ca 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 20%, #374151 0%, transparent 50%),
+    linear-gradient(135deg, #111827 0%, #4b5563 50%, #312e81 100%);
+}
+
+.bg-mesh-professional-singularity {
+  background: radial-gradient(circle at 60% 40%, #f97316 0%, transparent 45%),
+    radial-gradient(circle at 40% 60%, #7c3aed 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, #fb923c 0%, transparent 40%),
+    radial-gradient(circle at 20% 80%, #4338ca 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, #6b7280 0%, transparent 35%),
+    radial-gradient(circle at 90% 90%, #ea580c 0%, transparent 50%),
+    linear-gradient(135deg, #1e1b4b 0%, #7c2d12 50%, #312e81 100%);
+}
+
+/* Black Scheme Backgrounds */
+.bg-mesh-black-matte {
+  background: radial-gradient(circle at 30% 30%, #1f2937 0%, transparent 70%),
+    radial-gradient(circle at 70% 70%, #111827 0%, transparent 60%),
+    linear-gradient(135deg, #000000 0%, #1f2937 100%);
+}
+
+.bg-mesh-black-glossy {
+  background: radial-gradient(ellipse at 40% 20%, #4b5563 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, #374151 0%, transparent 60%),
+    radial-gradient(circle at 60% 60%, #6b7280 0%, transparent 40%),
+    linear-gradient(135deg, #000000 0%, #111827 100%);
+}
+
+.bg-mesh-black-carbon {
+  background: radial-gradient(circle at 20% 20%, #374151 0%, transparent 30%),
+    radial-gradient(circle at 80% 20%, #1f2937 0%, transparent 30%),
+    radial-gradient(circle at 20% 80%, #1f2937 0%, transparent 30%),
+    radial-gradient(circle at 80% 80%, #374151 0%, transparent 30%),
+    radial-gradient(circle at 50% 50%, #111827 0%, transparent 40%),
+    linear-gradient(45deg, #000000 0%, #1f2937 50%, #000000 100%);
+}
+
+.bg-mesh-black-metallic {
+  background: linear-gradient(
+      90deg,
+      #374151 0%,
+      #1f2937 10%,
+      #4b5563 20%,
+      #111827 30%,
+      #374151 40%,
+      #1f2937 50%,
+      #4b5563 60%,
+      #111827 70%,
+      #374151 80%,
+      #1f2937 90%,
+      #4b5563 100%
+    ),
+    linear-gradient(135deg, #000000 0%, #1f2937 100%);
+}
+
+.bg-mesh-black-shadow {
+  background: radial-gradient(ellipse at 50% 0%, #4b5563 0%, transparent 70%),
+    radial-gradient(ellipse at 0% 50%, #374151 0%, transparent 70%),
+    radial-gradient(ellipse at 100% 50%, #374151 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 100%, #4b5563 0%, transparent 70%),
+    linear-gradient(135deg, #111827 0%, #000000 100%);
+}
+
+.bg-mesh-black-space {
+  background: radial-gradient(circle at 15% 25%, #d1d5db 0%, transparent 2%),
+    radial-gradient(circle at 85% 15%, #e5e7eb 0%, transparent 1.5%),
+    radial-gradient(circle at 25% 85%, #f3f4f6 0%, transparent 1%),
+    radial-gradient(circle at 75% 75%, #d1d5db 0%, transparent 2%),
+    radial-gradient(circle at 90% 60%, #e5e7eb 0%, transparent 1.2%),
+    radial-gradient(circle at 10% 70%, #f9fafb 0%, transparent 0.8%),
+    linear-gradient(135deg, #000000 0%, #111827 100%);
+}
+
+.bg-mesh-black-charcoal {
+  background: radial-gradient(circle at 30% 70%, #374151 0%, transparent 60%),
+    radial-gradient(circle at 70% 30%, #4b5563 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #1f2937 0%, transparent 70%),
+    linear-gradient(135deg, #1f2937 0%, #000000 50%, #111827 100%);
+}
+
+.bg-mesh-black-silk {
+  background: radial-gradient(ellipse at 20% 40%, #6b7280 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 60%, #9ca3af 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 80%, #4b5563 0%, transparent 70%),
+    radial-gradient(ellipse at 60% 20%, #6b7280 0%, transparent 55%),
+    linear-gradient(45deg, #000000 0%, #1f2937 100%);
+}
+
+.bg-mesh-black-obsidian {
+  background: radial-gradient(circle at 25% 25%, #f3f4f6 0%, transparent 15%),
+    radial-gradient(circle at 75% 35%, #e5e7eb 0%, transparent 20%),
+    radial-gradient(circle at 45% 75%, #d1d5db 0%, transparent 18%),
+    radial-gradient(circle at 80% 80%, #f9fafb 0%, transparent 12%),
+    radial-gradient(circle at 60% 40%, #374151 0%, transparent 50%),
+    linear-gradient(135deg, #000000 0%, #111827 100%);
+}
+
+.bg-mesh-black-velvet {
+  background: radial-gradient(circle at 40% 60%, #1f2937 0%, transparent 80%),
+    radial-gradient(circle at 70% 30%, #374151 0%, transparent 70%),
+    radial-gradient(circle at 20% 80%, #111827 0%, transparent 75%),
+    radial-gradient(circle at 90% 20%, #1f2937 0%, transparent 65%),
+    radial-gradient(circle at 50% 50%, #4b5563 0%, transparent 90%),
+    linear-gradient(135deg, #000000 0%, #1f2937 50%, #000000 100%);
+}
+
+/* Quick Access Background Classes */
+.bg-mesh-hero-adventure {
+  @apply bg-mesh-adventure-treasure-glow;
+}
+
+.bg-mesh-hero-professional {
+  @apply bg-mesh-professional-deep-space;
+}
+
+.bg-mesh-hero-black {
+  @apply bg-mesh-black-space;
+}
+
+.bg-mesh-icon-blue {
+  @apply bg-mesh-adventure-deep-blue;
+}
+
+.bg-mesh-icon-orange {
+  @apply bg-mesh-adventure-orange-dominant;
+}
+
+.bg-mesh-icon-mixed {
+  @apply bg-mesh-adventure-balanced;
+}
+
+.bg-mesh-subtle-black {
+  @apply bg-mesh-black-matte;
+}
+
+.bg-mesh-texture {
+  @apply bg-mesh-black-carbon;
+}
+
+.bg-mesh-premium {
+  @apply bg-mesh-black-silk;
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

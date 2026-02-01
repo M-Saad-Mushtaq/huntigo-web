@@ -1,0 +1,12 @@
+export { default as ARAdventureSection } from "./ARAdventureSection";
+export { default as ARExperienceSection } from "./ARExperienceSection";
+export { default as FeaturesSection } from "./FeaturesSection";
+export { default as ForMerchantsSection } from "./ForMerchantsSection";
+export { default as GamificationSection } from "./GamificationSection";
+export { default as HowItWorks } from "./HowItWorks";
+export { default as HumanIntuitionSection } from "./HumanIntuitionSection";
+export { default as LocationPartnersSection } from "./LocationPartnersSection";
+export { default as RobotShowcaseSection } from "./RobotShowcaseSection";
+export { default as SocialCompetitionSection } from "./SocialCompetitionSection";
+export { default as SpecsSection } from "./SpecsSection";
+export { default as TreasureHuntSection } from "./TreasureHuntSection";

@@ -1,0 +1,9 @@
+export { default as DashboardOverview } from "./Overview";
+export { default as DashboardCampaigns } from "./Campaigns";
+export { default as DashboardAnalytics } from "./Analytics";
+export { default as DashboardLocations } from "./Locations";
+export { default as DashboardMerchants } from "./Merchants";
+export { default as DashboardSettings } from "./Settings";
+export { default as DashboardBrands } from "./Brands";
+export { default as DashboardCoupons } from "./Coupons";
+export { default as DashboardTreasures } from "./Treasures";
